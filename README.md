@@ -11,7 +11,9 @@ The complete dataset and large per-sequence model outputs are distributed throug
 - `scripts/dataset/apply_family_splits_to_sto_with_family.py`: project Stockholm consensus structures onto individual sequences and write the final partition CSVs.
 - `scripts/dataset/filter_rnasstr_candidates.py`: apply the sequence and structure quality-control criteria used to generate RNASSTR.
 - `scripts/scoring/score_sincfold_models.py`: score published and RNASSTR-retrained SincFold predictions.
-- `scripts/scoring/score_lyra_models.py`: score Lyra-TransPred predictions.
+- `scripts/scoring/score_lyra_models.py`: score Lyra predictions.
+- `scripts/scoring/score_transpred_models.py`: score transPred predictions.
+- `scripts/scoring/score_ufold_models.py`: score UFold predictions.
 - `results/global/`: compact model-wide summary tables.
 - `results/per_family/`: family-level performance tables used in the manuscript and supplementary figures.
 - `release/`: dataset and benchmark manifests.
@@ -23,8 +25,12 @@ The revised analysis reports:
 
 - SincFold using its published parameters;
 - SincFold retrained using RNASSTR;
-- Lyra-TransPred trained using RNASSTR; and
+- Lyra trained using RNASSTR;
+- UFold retrained using RNASSTR;
+- transPred (in progress) trained using RNASSTR; and
 - RNAfold on a deterministic, family-stratified subset of the test partition.
+
+transPred is a transformer-based model developed in-house and still in progress. It couples a pre-trained RNA language-model encoder with outer-product pairwise features, axial-attention pairwise transformer blocks, and an iterative structure module that predicts base-pairing partners, which are decoded to dot-bracket structures. It is trained on RNASSTR with a multi-task contact-map, partner-index, and pair-type objective.
 
 ## Installation
 

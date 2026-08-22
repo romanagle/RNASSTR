@@ -14,8 +14,8 @@ The RNASSTR dataset and model-output files are archived at [https://doi.org/10.5
 
 - published and RNASSTR-retrained SincFold raw test predictions
 - combined per-sequence SincFold scores
-- Lyra-TransPred raw test predictions
-- normalized per-sequence Lyra-TransPred scores
+- Lyra raw test predictions
+- normalized per-sequence Lyra scores
 - RNAfold subsample, predictions, and per-sequence scores
 
 ### Structural-split provenance

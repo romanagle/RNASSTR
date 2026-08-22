@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize and score Lyra-TransPred outputs against RNASSTR truth.
+"""Normalize and score Lyra outputs against RNASSTR truth.
 
 F1 is recomputed from each raw file's TP/FP/FN counts. MCC uses the same
 all-possible-unordered-nucleotide-pairs definition as the SincFold analysis.
@@ -110,14 +110,14 @@ def load_raw(path: Path) -> tuple[dict[str, dict[str, str]], dict[str, int]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--truth", required=True, type=Path)
-    parser.add_argument("--transpred", required=True, type=Path)
+    parser.add_argument("--lyra", required=True, type=Path)
     parser.add_argument("--outdir", required=True, type=Path)
     args = parser.parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)
 
     raw = {}
     load_stats = {}
-    raw["transpred"], load_stats["transpred"] = load_raw(args.transpred)
+    raw["lyra"], load_stats["lyra"] = load_raw(args.lyra)
 
     per_sequence = args.outdir / "lyra_per_sequence_scores.csv"
     global_summary = args.outdir / "lyra_global_summary.csv"
@@ -136,7 +136,7 @@ def main() -> None:
     ]
     fields = base_fields + [
         f"{model}_{field}"
-        for model in ("transpred",)
+        for model in ("lyra",)
         for field in model_fields
     ]
     totals = defaultdict(lambda: defaultdict(float))
@@ -164,7 +164,7 @@ def main() -> None:
                 "ground_truth_dot_bracket": truth["structure"],
                 "ground_truth_base_pairs": pairs_text(truth_pairs),
             }
-            for model in ("transpred",):
+            for model in ("lyra",):
                 prefix = f"{model}_"
                 bucket = totals[(truth["family"], model)]
                 bucket["n_truth"] += 1
@@ -264,7 +264,7 @@ def main() -> None:
         writer.writerows(family_rows)
 
     global_rows = []
-    for model in ("transpred",):
+    for model in ("lyra",):
         model_buckets = [
             values for (family, name), values in totals.items() if name == model
         ]
@@ -293,7 +293,7 @@ def main() -> None:
         writer.writerows(global_rows)
 
     report = [f"truth_rows\t{len(seen_truth)}"]
-    for model in ("transpred",):
+    for model in ("lyra",):
         model_buckets = [
             values for (family, name), values in totals.items() if name == model
         ]

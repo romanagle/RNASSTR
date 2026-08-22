@@ -1,0 +1,2 @@
+model,n_truth,n_scored,n_missing,n_invalid,coverage,mean_f1,mean_mcc
+ufold,336678,335812,866,0,0.997427809360873,0.5905922071267441,0.5948668458668211

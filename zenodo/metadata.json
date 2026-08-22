@@ -1,7 +1,7 @@
 {
   "title": "RNASSTR v2: RNA sequence-secondary-structure pairs and model benchmark outputs",
   "upload_type": "dataset",
-  "description": "RNASSTR v2 provides structure-aware training, validation, and test partitions of RNA sequence-secondary-structure pairs, together with the model prediction and scoring files used to evaluate published SincFold, RNASSTR-retrained SincFold, Lyra-TransPred, and RNAfold in the accompanying manuscript.",
+  "description": "RNASSTR v2 provides structure-aware training, validation, and test partitions of RNA sequence-secondary-structure pairs, together with the model prediction and scoring files used to evaluate published SincFold, RNASSTR-retrained SincFold, Lyra, and RNAfold in the accompanying manuscript.",
   "creators": [
     {"name": "Langeberg, Conner J."},
     {"name": "Kim, Taehan"},
@@ -21,7 +21,7 @@
     "machine learning",
     "benchmark dataset",
     "SincFold",
-    "Lyra-TransPred",
+    "Lyra",
     "RNAfold"
   ],
   "version": "2.0.0",
