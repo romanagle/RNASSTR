@@ -29,10 +29,8 @@ The revised analysis reports:
 - SincFold retrained using RNASSTR;
 - Lyra trained using RNASSTR;
 - UFold retrained using RNASSTR;
-- transPred (in progress) trained using RNASSTR; and
 - RNAfold on a deterministic, family-stratified subset of the test partition.
-
-transPred is a transformer-based model developed in-house and still in progress. It couples a pre-trained RNA language-model encoder with outer-product pairwise features, axial-attention pairwise transformer blocks, and an iterative structure module that predicts base-pairing partners, which are decoded to dot-bracket structures. It is trained on RNASSTR with a multi-task contact-map, partner-index, and pair-type objective.
+- transPred (in progress): transformer-based model developed in-house and still in progress. It couples a pre-trained RNA language-model encoder with outer-product pairwise features, axial-attention pairwise transformer blocks, and an iterative structure module that predicts base-pairing partners, which are decoded to dot-bracket structures. It is trained on RNASSTR with a multi-task contact-map, partner-index, and pair-type objective. [Independent model]
 
 ## Installation
 
