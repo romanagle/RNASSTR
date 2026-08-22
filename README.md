@@ -4,7 +4,7 @@ RNASSTR is a large, structure-aware collection of RNA sequence–secondary-struc
 
 The complete dataset and large per-sequence model outputs are distributed through Zenodo: [https://doi.org/10.5281/zenodo.21752928](https://doi.org/10.5281/zenodo.21752928).
 
-Here are a few checkpoints .pt files trained on RNASSTR's dataset: [https://drive.google.com/file/d/1G5sGniNYXEQwx2J-fzCOoOSgttMIeybL/view?usp=sharing(https://drive.google.com/file/d/1G5sGniNYXEQwx2J-fzCOoOSgttMIeybL/view?usp=sharing).
+Here are a few checkpoints .pt files trained on RNASSTR's dataset: [https://drive.google.com/drive/folders/1KBZV1M2O7cwxHIr9DqtoRqwZfXyucHZ5?usp=sharing](https://drive.google.com/drive/folders/1KBZV1M2O7cwxHIr9DqtoRqwZfXyucHZ5?usp=sharing).
 
 ## Contents
 
